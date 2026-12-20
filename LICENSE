@@ -1,0 +1,14 @@
+Lean formalization
+------------------
+The Lean formalization and accompanying tools in lean/ are licensed under
+the Apache License, Version 2.0. See lean/LICENSE for the full terms.
+
+Manuscript
+----------
+Non-oscillation of gradient trajectories for definable potentials
+Copyright (c) 2026 Thang Do, Arnulf Jentzen, and Benno Kuckuck.
+All rights reserved.
+
+The Apache License does not apply to the manuscript, its PDF, or its
+LaTeX and bibliography sources. No additional reuse license for the
+manuscript is granted by this repository.

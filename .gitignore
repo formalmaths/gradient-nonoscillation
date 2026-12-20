@@ -1,0 +1,36 @@
+# Compiled documents
+*.pdf
+*.dvi
+*.ps
+*.xdv
+
+# LaTeX build files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex
+*.synctex.gz
+*.toc
+.latexmk/
+
+# Editor and OS files
+*~
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Older_versions/
+
+# Lean build products and dependency checkouts
+/lean/.lake/
+
+!/definable_gradient_nonoscillation_preprint.pdf
+__pycache__/

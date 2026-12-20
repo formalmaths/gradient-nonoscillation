@@ -1,0 +1,60 @@
+% Abbreviation system from arXiv/commands.tex.
+\makeatletter
+\ExplSyntaxOn
+\seq_new:N \g_abbrs
+\prop_new:N \g_abbr_counts
+\tl_new:N \l_abbr_count_tl
+
+
+\ExplSyntaxOn
+
+\bool_new:N \g_forexample
+
+\NewDocumentCommand{\eg}{ o }{
+	\IfValueT{#1}{
+		\str_if_eq:noTF {fe} {#1} {
+			\bool_gset_true:N \g_forexample
+		} {\bool_gset_false:N \g_forexample}
+	}
+	\bool_if:nTF { \g_forexample } {
+		\bool_gset_false:N \g_forexample
+		for~example
+	}{
+		\bool_gset_true:N \g_forexample
+		for~instance
+	}
+}
+
+
+\NewDocumentCommand{\abbr}{m m O{#1} m m O{#4} m}{
+	\expandafter\newcommand\csname#3\endcsname[1][]{
+		\seq_if_in:NnTF \g_abbrs {#1} {
+			\prop_get:NnN \g_abbr_counts {#1} \l_abbr_count_tl
+			\prop_gput:Nnx \g_abbr_counts {#1} {\int_eval:n {\l_abbr_count_tl + 1}}
+			\hyperref[#1]{#7}
+		} {
+			\seq_gput_left:Nn \g_abbrs {#1}
+			\prop_gput:Nnn \g_abbr_counts {#1} {1}
+			\expandafter\gdef\csname#1@def\endcsname{#2}
+			\phantomsection\label{#1}
+			\str_if_eq:nnTF{##1}{}{\emph{#2}}{##1}~(\hyperref[#1]{#7})
+		}
+	}
+	\expandafter\newcommand\csname#6\endcsname[1][]{
+		\seq_if_in:NnTF \g_abbrs {#1} {
+			\prop_get:NnN \g_abbr_counts {#1} \l_abbr_count_tl
+			\prop_gput:Nnx \g_abbr_counts {#1} {\int_eval:n {\l_abbr_count_tl + 1}}
+			\hyperref[#1]{#4}
+		} {
+			\expandafter\gdef\csname#1@def\endcsname{#5}
+			\seq_gput_left:Nn \g_abbrs {#1}
+			\prop_gput:Nnn \g_abbr_counts {#1} {1}
+			\phantomsection\label{#1}
+			\str_if_eq:nnTF{##1}{}{\emph{#5}}{##1}~(\hyperref[#1]{#4})
+		}
+	}
+}
+
+\ExplSyntaxOff
+
+\makeatother

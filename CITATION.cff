@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper. To identify the formalization, also give the release version."
+title: "Non-oscillation of gradient trajectories for definable potentials"
+authors: &authors
+  - given-names: Thang
+    family-names: Do
+  - given-names: Arnulf
+    family-names: Jentzen
+  - given-names: Benno
+    family-names: Kuckuck
+type: software
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/formalmaths/gradient-nonoscillation"
+preferred-citation:
+  type: unpublished
+  title: "Non-oscillation of gradient trajectories for definable potentials"
+  authors: *authors
+  year: 2026
+  url: "https://github.com/formalmaths/gradient-nonoscillation/blob/v1.0.0/definable_gradient_nonoscillation_preprint.pdf"

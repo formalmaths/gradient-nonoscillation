@@ -1,0 +1,12 @@
+import DefinableGradient
+
+#print DefinableGradient.Examples.HolderExampleStatement
+#check @DefinableGradient.Examples.power_semialgebraic_projection
+#print axioms DefinableGradient.Examples.power_semialgebraic_projection
+#check @DefinableGradient.Examples.holder_projection_original
+#print axioms DefinableGradient.Examples.holder_projection_original
+example : DefinableGradient.Examples.HolderExampleStatement := DefinableGradient.Examples.holder_projection_original
+set_option pp.all true
+#check @DefinableGradient.Examples.power_semialgebraic_projection
+#check @DefinableGradient.Examples.holder_projection_original
+#print DefinableGradient.Examples.HolderExampleStatement
